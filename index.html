@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Minini — Knowledge Worth Keeping</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #F2F9F3;   /* page background (ivory) */
+      --forest2:  #E6F3E9;   /* alternate section background */
+      --card:     #FFFFFF;
+      --border:   #D6E8DA;
+      --border2:  #BBD6C2;
+      --ivory:    #1B2A22;   /* main text (deep green-black) */
+      --ivory-dim:#5C675F;   /* muted text */
+      --gold:     #9A7418;
+      --gold-dim: rgba(154,116,24,0.10);
+      --gold-line:rgba(154,116,24,0.35);
+      --sage:     #3F7154;
+      --fn-serif: 'Cormorant Garamond', Georgia, serif;
+      --fn-sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 170px; }
+    body {
+      background: var(--forest);
+      color: var(--ivory);
+      font-family: var(--fn-sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+
+    /* Site-wide watermark */
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: 150;
+      pointer-events: none; opacity: 0.055;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='260'><text x='230' y='130' text-anchor='middle' transform='rotate(-24 230 130)' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%231B2A22'>DR. MININI KNOWLEDGE STORE</text></svg>");
+      background-repeat: repeat;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--forest); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center;
+      row-gap: 8px;
+      padding: 10px 48px 12px;
+      background: rgba(242,249,243,0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      order: 1; align-self: center;
+      display: flex; align-items: center; gap: 16px; text-decoration: none;
+    }
+    .nav-logo-mark { width: 60px; height: 60px; flex-shrink: 0; }
+    .nav-logo-text { display: flex; flex-direction: column; align-items: center; line-height: 1.1; text-align: center; }
+    .nav-logo-name {
+      font-family: var(--fn-serif);
+      font-size: 2.8rem; font-weight: 700;
+      letter-spacing: 0.01em; color: var(--ivory);
+    }
+    .nav-logo-sub { display: none; }
+    .nav-links { order: 2; justify-content: center; display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ivory-dim);
+      font-size: 0.85rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ivory); }
+    .cart-btn {
+      order: 0; align-self: flex-end;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--gold); color: #FFFFFF;
+      border: none; border-radius: 8px;
+      padding: 9px 18px; font-weight: 600; font-size: 0.84rem;
+      cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+      font-family: var(--fn-sans);
+    }
+    .cart-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .cart-count {
+      background: var(--forest); color: var(--gold);
+      border-radius: 50%; width: 20px; height: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 90vh;
+      align-items: center;
+      padding: 64px 48px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px; background: var(--border);
+    }
+    /* ambient glow */
+    .hero-glow {
+      position: absolute; top: -200px; right: -100px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(154,116,24,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--gold-line);
+      background: var(--gold-dim);
+      border-radius: 4px; padding: 5px 12px;
+      font-size: 0.72rem; font-weight: 600; color: var(--gold);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: var(--fn-serif);
+      font-size: clamp(3rem, 5.5vw, 4.5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-byline {
+      font-family: var(--fn-serif); font-style: italic;
+      font-size: 1.1rem; color: var(--ivory-dim);
+      margin-bottom: 22px;
+    }
+    .hero-desc {
+      color: var(--ivory-dim); font-size: 0.97rem;
+      max-width: 440px; line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: #FFFFFF;
+      border: none; border-radius: 8px;
+      padding: 13px 26px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; transition: all 0.22s;
+      font-family: var(--fn-sans); text-decoration: none; display: inline-block;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(154,116,24,0.28); }
+    .btn-outline {
+      background: transparent; color: var(--ivory);
+      border: 1px solid var(--border2); border-radius: 8px;
+      padding: 13px 26px; font-weight: 500; font-size: 0.92rem;
+      cursor: pointer; transition: all 0.22s;
+      font-family: var(--fn-sans); text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--ivory-dim); background: rgba(27,42,34,0.05); }
+
+    .hero-trust {
+      display: flex; gap: 32px; margin-top: 48px;
+      padding-top: 36px; border-top: 1px solid var(--border);
+    }
+    .trust-item {}
+    .trust-num {
+      font-family: var(--fn-serif); font-size: 2rem; font-weight: 700;
+      color: var(--ivory); line-height: 1;
+    }
+    .trust-label { font-size: 0.76rem; color: var(--ivory-dim); margin-top: 3px; }
+
+    /* ── PDF BOOK STACK (hero visual) ── */
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      gap: 14px; padding: 60px 0;
+    }
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: stretch;
+      overflow: hidden;
+      transition: transform 0.28s, box-shadow 0.28s;
+      cursor: default;
+    }
+    .book-card:hover {
+      transform: translateX(-8px);
+      box-shadow: 8px 0 32px rgba(27,42,34,0.14);
+    }
+    .book-card:nth-child(2) { margin-left: 32px; }
+    .book-spine {
+      width: 6px; flex-shrink: 0;
+      background: var(--gold);
+    }
+    .book-card:nth-child(2) .book-spine { background: var(--sage); }
+    .book-card:nth-child(3) .book-spine { background: #7C9E85; }
+    .book-inner { display: flex; align-items: center; gap: 16px; padding: 18px 20px; flex: 1; }
+    .book-cover {
+      width: 42px; height: 56px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .book-info { flex: 1; }
+    .book-title { font-family: var(--fn-serif); font-size: 0.95rem; font-weight: 600; margin-bottom: 3px; }
+    .book-pages { font-size: 0.75rem; color: var(--ivory-dim); }
+    .book-price { font-weight: 700; color: var(--gold); font-size: 1rem; white-space: nowrap; }
+
+    /* ══════════════════════════════
+       ABOUT STRIP
+    ══════════════════════════════ */
+    .about-strip {
+      background: var(--forest2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 48px; align-items: center;
+    }
+    .author-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: var(--gold-dim);
+      border: 2px solid var(--gold-line);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--fn-serif); font-size: 2.2rem; font-weight: 700;
+      color: var(--gold); flex-shrink: 0;
+    }
+    .about-text {}
+    .about-name {
+      font-family: var(--fn-serif); font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .about-title { color: var(--gold); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+    .about-bio { color: var(--ivory-dim); font-size: 0.92rem; line-height: 1.75; max-width: 620px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .about-tag {
+      background: var(--card); border: 1px solid var(--border2);
+      border-radius: 4px; padding: 4px 10px;
+      font-size: 0.75rem; color: var(--ivory-dim);
+    }
+
+    /* ══════════════════════════════
+       PUBLICATIONS
+    ══════════════════════════════ */
+    .pub-section {
+      padding: 80px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .pub-stats {
+      display: flex; gap: 40px; margin: 32px 0 48px;
+      flex-wrap: wrap;
+    }
+    .pub-stat-item { text-align: left; }
+    .pub-stat-num {
+      font-family: var(--fn-serif); font-size: 2.2rem;
+      font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .pub-stat-label {
+      font-size: 0.78rem; color: var(--ivory-dim);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .pub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .pub-card:hover { border-color: var(--gold-line); transform: translateY(-3px); }
+    .pub-year {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--gold); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .pub-title {
+      font-family: var(--fn-serif); font-size: 1rem;
+      font-weight: 600; color: var(--ivory);
+      line-height: 1.4; margin-bottom: 10px;
+    }
+    .pub-journal {
+      font-size: 0.78rem; color: var(--ivory-dim);
+      font-style: italic;
+    }
+    .pub-show-more {
+      margin-top: 28px; text-align: center;
+    }
+    .pub-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--ivory-dim);
+      border-radius: 8px; padding: 10px 28px;
+      font-size: 0.84rem; font-weight: 500;
+      cursor: pointer; transition: border-color 0.2s, color 0.2s;
+      font-family: var(--fn-sans);
+    }
+    .pub-toggle-btn:hover { border-color: var(--gold); color: var(--ivory); }
+    .pub-hidden { display: none; }
+
+    /* ══════════════════════════════
+       SHOP
+    ══════════════════════════════ */
+    .shop-section { padding: 80px 48px; }
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 600; color: var(--gold);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--fn-serif);
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .section-sub { color: var(--ivory-dim); font-size: 0.93rem; max-width: 480px; margin-bottom: 36px; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--ivory-dim); border-radius: 4px;
+      padding: 7px 16px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; font-family: var(--fn-sans);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold-dim); border-color: var(--gold-line); color: var(--gold);
+    }
+
+    /* ── PDF CARD ── */
+    .product-grid {
+      display: flex; gap: 22px;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x proximity; scroll-behavior: smooth;
+      padding: 6px 4px 20px; -webkit-overflow-scrolling: touch;
+    }
+    .product-grid > .pdf-card { flex: 0 0 340px; scroll-snap-align: start; }
+    .product-grid::-webkit-scrollbar { height: 8px; }
+    .product-grid::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .product-grid::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+    .grid-wrap { position: relative; }
+    .scroll-btn {
+      position: absolute; top: 42%; z-index: 5;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card); color: var(--ivory);
+      border: 1px solid var(--border2); font-size: 1.5rem; line-height: 1;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .scroll-btn:hover { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+    .scroll-btn.left { left: -14px; }
+    .scroll-btn.right { right: -14px; }
+    @media (max-width: 760px) { .scroll-btn { display: none; } .product-grid > .pdf-card { flex-basis: 82vw; } }
+    .scroll-hint { font-size: 0.78rem; color: var(--ivory-dim); margin: -14px 0 14px; }
+    .pdf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      transition: transform 0.24s, box-shadow 0.24s, border-color 0.24s;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    /* Gold binding strip along the top — the signature detail */
+    .pdf-card::before {
+      content: '';
+      display: block; height: 4px;
+      background: var(--gold);
+      transition: height 0.22s;
+    }
+    .pdf-card:nth-child(3n+2)::before { background: var(--sage); }
+    .pdf-card:nth-child(3n+3)::before { background: #7C9E85; }
+    .pdf-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(27,42,34,0.14), 0 0 0 1px rgba(154,116,24,0.22);
+      border-color: rgba(154,116,24,0.25);
+    }
+    .pdf-card:hover::before { height: 6px; }
+
+    .card-cover { aspect-ratio: 3 / 4; background: var(--bg2, #eee); overflow: hidden; position: relative; }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-cover .cover-fmt { position: absolute; left: 12px; top: 12px; background: var(--gold); color: var(--on-gold); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 3px; }
+    .card-cover .card-badge { position: absolute; top: 12px; right: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .card-cover { aspect-ratio: 4 / 5; }
+    .card-cover { background: #DDEEE1 !important; display: flex; align-items: center; justify-content: center; padding: 16px 0 14px; aspect-ratio: auto; }
+    .bk { position: relative; width: 44%; aspect-ratio: 3 / 4.2; border-radius: 3px 7px 7px 3px; background: linear-gradient(155deg, var(--c1), var(--c2)); box-shadow: 0 14px 28px rgba(0,0,0,0.32), 0 3px 6px rgba(0,0,0,0.2); overflow: hidden; color: #fff; }
+    .bk::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 8%, rgba(255,255,255,0.16), transparent 55%); pointer-events: none; }
+    .bk-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.08) 60%, rgba(0,0,0,0.1)); }
+    .bk-in { position: absolute; inset: 0 0 0 9%; padding: 10% 8% 8%; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid transparent; }
+    .bk-in::before { content: ''; position: absolute; inset: 5% 5% 5% 4%; border: 1px solid var(--ac); opacity: 0.55; pointer-events: none; }
+    .bk-top { font-size: 0.3rem; letter-spacing: 0.18em; color: var(--ac); font-weight: 600; margin-bottom: 7%; }
+    .bk-emblem { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid var(--ac); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; background: rgba(255,255,255,0.1); }
+    .bk-rule { width: 32%; height: 1px; background: var(--ac); margin: 8% 0 7%; }
+    .bk-title { font-family: var(--fn-serif, 'Cormorant Garamond', serif); font-weight: 700; line-height: 1.12; color: #fff; text-wrap: balance; }
+    .bk-sub { margin-top: 6%; font-size: 0.45rem; line-height: 1.35; color: var(--ac); font-style: italic; }
+    .bk-ed { margin-top: 6%; font-size: 0.34rem; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid var(--ac); color: var(--ac); padding: 2px 7px; }
+    .bk-author { margin-top: auto; font-size: 0.38rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+    .cover-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, rgba(255,255,255,0.35), rgba(0,0,0,0.06)); }
+    .cover-emoji { font-size: 5.5rem; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+    .card-desc { display: none; }
+    .card-desc.open { display: block; }
+    .more-btn { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 4px 0; margin: 0 0 10px; color: var(--gold); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .more-ico { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--gold); font-size: 0.95rem; line-height: 1; transition: transform 0.2s; }
+    .more-btn:hover .more-ico { background: var(--gold); color: var(--on-gold); }
+    .card-title { font-size: 1.15rem; margin-bottom: 8px; }
+    .bk { width: 34% !important; }
+    .bk-top { display: none; } .bk-emblem { width: 1.4rem; height: 1.4rem; font-size: 0.7rem; } .bk-sub, .bk-ed { display: none; }
+    .bk-title { font-size: 0.68rem !important; } .bk-author { font-size: 0.3rem; }
+    .card-cover { padding: 12px 0 10px; }
+    .has-cover .card-header { display: none; }
+    .has-cover .card-body { padding-top: 18px; }
+
+    .card-header {
+      padding: 24px 22px 16px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .card-icon {
+      width: 48px; height: 60px; border-radius: 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0 ; gap: 2px; flex-shrink: 0;
+      position: relative; overflow: hidden;
+    }
+    .card-icon-emoji { font-size: 1.5rem; }
+    .card-icon::after {
+      content: 'PDF';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(154,116,24,0.85);
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.06em;
+      color: #FFFFFF; text-align: center; padding: 2px 0;
+    }
+    .card-badge {
+      font-size: 0.67rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 3px; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+    }
+    .badge-new   { background: rgba(74,124,95,0.25); color: #2F6B47; }
+    .badge-best  { background: rgba(154,116,24,0.2); color: var(--gold); }
+    .badge-sale  { background: rgba(220,80,80,0.2); color: #B83232; }
+
+    .card-body { padding: 0 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .card-cat {
+      font-size: 0.71rem; color: var(--sage); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: var(--fn-serif); font-size: 1.1rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 8px;
+    }
+    .card-desc { font-size: 0.83rem; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 8px; }
+    .card-meta {
+      display: flex; gap: 14px; margin-bottom: 18px;
+    }
+    .card-meta-item { font-size: 0.74rem; color: var(--ivory-dim); display: flex; align-items: center; gap: 4px; }
+    .card-footer-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-family: var(--fn-serif); font-size: 1.35rem; font-weight: 700; color: var(--ivory); }
+    .card-price .old { font-size: 0.9rem; color: var(--ivory-dim); text-decoration: line-through; margin-right: 5px; font-family: var(--fn-sans); font-weight: 400; }
+    .add-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-line);
+      color: var(--gold); border-radius: 6px;
+      padding: 8px 16px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: var(--fn-sans);
+    }
+    .add-btn:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+    .add-btn.added { background: var(--sage); border-color: var(--sage); color: #fff; cursor: default; }
+
+    /* PDF / EPUB format switch on multi-edition cards */
+    .card-icon[data-fmt]::after { content: attr(data-fmt); }
+    .fmt-toggle { display: inline-flex; border: 1px solid var(--border2); border-radius: 6px; overflow: hidden; margin-bottom: 16px; width: fit-content; }
+    .fmt-btn {
+      background: transparent; border: none; color: var(--ivory-dim);
+      padding: 6px 16px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em;
+      cursor: pointer; font-family: var(--fn-sans); transition: all 0.2s;
+    }
+    .fmt-btn:hover { color: var(--ivory); background: rgba(27,42,34,0.05); }
+    .fmt-btn.active { background: var(--gold); color: #FFFFFF; }
+
+    /* ══════════════════════════════
+       PAYOUT SECTION
+    ══════════════════════════════ */
+    .payout-section {
+      background: var(--forest2);
+      border-top: 1px solid var(--border);
+      padding: 80px 48px;
+    }
+    .payout-intro { max-width: 580px; margin-bottom: 48px; }
+
+    .payout-tabs { display: flex; gap: 0; margin-bottom: 32px; border: 1px solid var(--border2); border-radius: 8px; overflow: hidden; width: fit-content; }
+    .payout-tab {
+      padding: 10px 22px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; border: none; font-family: var(--fn-sans);
+      color: var(--ivory-dim); background: transparent;
+      transition: all 0.2s;
+    }
+    .payout-tab:hover { color: var(--ivory); background: rgba(27,42,34,0.05); }
+    .payout-tab.active { background: var(--gold); color: #FFFFFF; font-weight: 600; }
+
+    .payout-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 48px; }
+    .payout-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px 24px;
+      cursor: pointer; transition: all 0.22s;
+      position: relative;
+    }
+    .payout-card.recommended {
+      border-color: var(--gold-line);
+    }
+    .payout-card.recommended::after {
+      content: 'Recommended';
+      position: absolute; top: -1px; right: 18px;
+      background: var(--gold); color: #FFFFFF;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 0 0 6px 6px;
+    }
+    .payout-card:hover { border-color: var(--gold-line); transform: translateY(-3px); }
+    .payout-logo { font-size: 1.5rem; margin-bottom: 10px; }
+    .payout-name { font-family: var(--fn-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+    .payout-tagline { font-size: 0.8rem; color: var(--ivory-dim); margin-bottom: 18px; line-height: 1.5; }
+    .payout-fee {
+      font-size: 1.5rem; font-weight: 700; color: var(--gold);
+      font-family: var(--fn-serif); margin-bottom: 4px;
+    }
+    .payout-fee-label { font-size: 0.74rem; color: var(--ivory-dim); margin-bottom: 18px; }
+    .payout-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .payout-features li { font-size: 0.82rem; color: var(--ivory-dim); display: flex; align-items: flex-start; gap: 8px; }
+    .payout-features li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .payout-link {
+      display: block; text-align: center;
+      border: 1px solid var(--border2); border-radius: 6px;
+      padding: 9px; font-size: 0.82rem; font-weight: 600;
+      color: var(--ivory-dim); text-decoration: none;
+      transition: all 0.2s;
+    }
+    .payout-link:hover { border-color: var(--gold); color: var(--gold); }
+    .payout-card.recommended .payout-link { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+    .payout-card.recommended .payout-link:hover { opacity: 0.88; }
+
+    /* Checklist */
+    .checklist-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 32px;
+    }
+    .checklist-title {
+      font-family: var(--fn-serif); font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .checklist-sub { font-size: 0.85rem; color: var(--ivory-dim); margin-bottom: 24px; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px; border-radius: 8px;
+      cursor: pointer; transition: background 0.18s;
+    }
+    .check-item:hover { background: rgba(27,42,34,0.04); }
+    .check-box {
+      width: 20px; height: 20px; border-radius: 4px;
+      border: 1.5px solid var(--border2); flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s; font-size: 0.7rem;
+    }
+    .check-item.done .check-box { background: var(--gold); border-color: var(--gold); color: #FFFFFF; }
+    .check-label { font-size: 0.86rem; line-height: 1.45; }
+    .check-item.done .check-label { color: var(--ivory-dim); text-decoration: line-through; }
+    .check-sub { font-size: 0.74rem; color: var(--ivory-dim); margin-top: 2px; display: block; }
+    .check-item.done .check-sub { text-decoration: none; }
+    .checklist-progress { margin-top: 20px; display: flex; align-items: center; gap: 14px; }
+    .progress-bar-wrap { flex: 1; height: 4px; background: var(--border2); border-radius: 2px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.35s; }
+    .progress-label { font-size: 0.78rem; color: var(--ivory-dim); white-space: nowrap; }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    .reviews-section { padding: 80px 48px; }
+    .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 36px; }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 26px;
+    }
+    .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text { font-size: 0.88rem; color: var(--ivory-dim); line-height: 1.65; margin-bottom: 18px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 10px; }
+    .review-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; font-weight: 700; flex-shrink: 0;
+    }
+    .review-name { font-size: 0.85rem; font-weight: 600; }
+    .review-role { font-size: 0.73rem; color: var(--ivory-dim); }
+
+    /* ══════════════════════════════
+       CART PANEL
+    ══════════════════════════════ */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(27,42,34,0.45);
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-panel {
+      position: fixed; right: 0; top: 0; bottom: 0; width: 400px;
+      background: var(--forest2); border-left: 1px solid var(--border);
+      z-index: 201; display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 24px; border-bottom: 1px solid var(--border);
+    }
+    .cart-head h2 { font-family: var(--fn-serif); font-size: 1.25rem; font-weight: 700; }
+    .close-x {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--ivory); width: 34px; height: 34px; border-radius: 6px;
+      cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    }
+    .close-x:hover { background: var(--border2); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 18px 24px; }
+    .cart-empty-state { text-align: center; padding: 60px 0; }
+    .cart-empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .cart-empty-text { font-size: 0.88rem; color: var(--ivory-dim); }
+    .cart-item {
+      display: flex; gap: 14px; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .ci-icon {
+      width: 44px; height: 54px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0; position: relative; overflow: hidden;
+    }
+    .ci-icon::after {
+      content: 'PDF'; position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(154,116,24,0.9); font-size: 0.5rem; font-weight: 700;
+      color: #FFFFFF; text-align: center; padding: 1px 0;
+    }
+    .ci-name { font-size: 0.86rem; font-weight: 600; margin-bottom: 3px; line-height: 1.3; }
+    .ci-price { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+    .ci-remove {
+      margin-left: auto; background: none; border: none;
+      color: var(--ivory-dim); cursor: pointer; font-size: 1rem; padding: 4px;
+    }
+    .ci-remove:hover { color: #B83232; }
+    .cart-foot {
+      padding: 18px 24px; border-top: 1px solid var(--border);
+    }
+    .cart-subtotal { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--ivory-dim); margin-bottom: 6px; }
+    .cart-total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; }
+    .cart-total-row span:last-child { color: var(--gold); font-family: var(--fn-serif); }
+    .checkout-btn {
+      width: 100%; background: var(--gold); color: #FFFFFF;
+      border: none; border-radius: 8px; padding: 15px;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      transition: all 0.2s; font-family: var(--fn-sans);
+    }
+    .checkout-btn:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(154,116,24,0.3); }
+    .checkout-note { text-align: center; font-size: 0.74rem; color: var(--ivory-dim); margin-top: 10px; }
+    .checkout-provider { font-size: 0.8rem; color: var(--ivory-dim); text-align: center; margin-top: 8px; }
+
+    /* ══════════════════════════════
+       FAITH SECTION
+    ══════════════════════════════ */
+    .faith-section {
+      padding: 80px 48px;
+      position: relative; overflow: hidden;
+    }
+    .faith-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(154,116,24,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .faith-header-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .faith-verse {
+      max-width: 320px; text-align: right;
+      font-family: var(--fn-serif); font-style: italic;
+      font-size: 0.92rem; color: var(--ivory-dim); line-height: 1.65;
+    }
+    .faith-verse cite { display: block; font-style: normal; font-size: 0.76rem; color: var(--gold); margin-top: 6px; letter-spacing: 0.06em; }
+
+    .faith-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .faith-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.24s, box-shadow 0.24s, border-color 0.24s;
+      position: relative;
+    }
+    .faith-card::before {
+      content: '';
+      display: block; height: 4px;
+      background: linear-gradient(90deg, var(--gold), #9A7418);
+    }
+    .faith-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(27,42,34,0.14), 0 0 0 1px rgba(154,116,24,0.25);
+      border-color: rgba(154,116,24,0.28);
+    }
+    /* Featured card spans both rows */
+    .faith-card.featured {
+      grid-row: 1 / 3;
+      justify-content: space-between;
+    }
+    .faith-card.featured .faith-card-thumb {
+      height: 200px; font-size: 4rem;
+    }
+    .faith-card-thumb {
+      height: 130px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+      background: rgba(154,116,24,0.05);
+      position: relative;
+    }
+    .faith-featured-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: #FFFFFF;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 3px;
+    }
+    .faith-card-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .faith-card-tag {
+      font-size: 0.7rem; color: var(--gold); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+    .faith-card-title {
+      font-family: var(--fn-serif); font-size: 1.1rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 8px;
+    }
+    .faith-card.featured .faith-card-title { font-size: 1.35rem; }
+    .faith-card-desc { font-size: 0.83rem; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 14px; }
+    .faith-card-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .faith-card-meta { font-size: 0.74rem; color: var(--ivory-dim); }
+    .faith-card-price { font-family: var(--fn-serif); font-size: 1.25rem; font-weight: 700; }
+    .faith-add-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-line);
+      color: var(--gold); border-radius: 6px;
+      padding: 8px 16px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: var(--fn-sans);
+    }
+    .faith-add-btn:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+    .faith-add-btn.added { background: var(--sage); border-color: var(--sage); color: #fff; cursor: default; }
+
+    @media (max-width: 960px) {
+      .faith-section { padding: 60px 20px; }
+      .faith-grid { grid-template-columns: 1fr; }
+      .faith-card.featured { grid-row: auto; }
+      .faith-header-row { flex-direction: column; align-items: flex-start; }
+      .faith-verse { text-align: left; max-width: 100%; }
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo { font-family: var(--fn-serif); font-size: 1.1rem; font-weight: 700; }
+    .footer-logo span { color: var(--gold); }
+    footer p { font-size: 0.78rem; color: var(--ivory-dim); }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { font-size: 0.78rem; color: var(--ivory-dim); text-decoration: none; }
+    .footer-links a:hover { color: var(--ivory); }
+
+    /* ══════════════════════════════
+       TOAST
+    ══════════════════════════════ */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: var(--card); border: 1px solid var(--border2);
+      border-radius: 8px; padding: 11px 18px;
+      font-size: 0.86rem; font-weight: 500;
+      z-index: 300; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      white-space: nowrap; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 960px) {
+      nav { padding: 8px 16px 12px; }
+      .nav-logo { flex-direction: column; gap: 6px; }
+      .nav-logo-name { font-size: 1.55rem; }
+      .nav-logo-mark { width: 44px; height: 44px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 20px 0; min-height: auto; gap: 20px; }
+      .hero-visual { padding: 24px 0 40px; }
+      .book-card:nth-child(2) { margin-left: 0; }
+      .about-strip { grid-template-columns: 1fr; gap: 24px; padding: 48px 20px; }
+      .shop-section, .payout-section, .reviews-section, .pub-section { padding: 60px 20px; }
+      .pub-grid { grid-template-columns: 1fr; }
+      .payout-grid { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+      .cart-panel { width: 100%; }
+      footer { flex-direction: column; gap: 14px; text-align: center; padding: 28px 20px; }
+    }
+      /* horizontal scrollers: hero books + publications */
+    .hero-visual { flex-direction: row !important; overflow-x: auto; gap: 16px; padding: 40px 4px 28px !important; scroll-snap-type: x proximity; scroll-behavior: smooth; min-width: 0; }
+    .hero-visual .book-card { flex: 0 0 300px; scroll-snap-align: start; margin-left: 0 !important; }
+    .hero-visual .book-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(27,42,34,0.14); }
+    .hero-visual::-webkit-scrollbar, .pub-grid::-webkit-scrollbar { height: 8px; }
+    .hero-visual::-webkit-scrollbar-track, .pub-grid::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .hero-visual::-webkit-scrollbar-thumb, .pub-grid::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+    .pub-grid { display: flex !important; overflow-x: auto; gap: 16px; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 4px 4px 20px; }
+    .pub-grid .pub-card, .pub-grid .pub-card.pub-hidden { display: block !important; flex: 0 0 340px; scroll-snap-align: start; }
+    .pub-show-more { display: none !important; }
+    .pub-wrap { position: relative; }
+    .pub-wrap .scroll-btn { top: 45%; }
+    @media (max-width: 760px) { .hero-visual .book-card { flex-basis: 82vw; } .pub-grid .pub-card { flex-basis: 82vw !important; } .pub-wrap .scroll-btn { display: none; } }
+    /* ── FIRST SCREEN FITS: name + intro + book row ── */
+    nav { padding-top: 6px; padding-bottom: 8px; }
+    .nav-logo-name { font-size: 2.1rem; }
+    .nav-logo-mark { width: 44px; height: 44px; }
+    html { scroll-padding-top: 120px; }
+    .hero { min-height: 0 !important; padding: 18px 48px 14px !important; gap: 36px !important; }
+    .hero-tag { margin-bottom: 10px; padding: 3px 10px; }
+    .hero h1 { font-size: clamp(2rem, 3.4vw, 2.7rem) !important; margin-bottom: 2px; }
+    .hero-byline { margin-bottom: 10px; font-size: 0.95rem; }
+    .hero-desc { display: none; }
+    .hero-trust { display: none; }
+    .hero-ctas .btn-gold, .hero-ctas .btn-outline { padding: 9px 20px; font-size: 0.85rem; }
+    .hero-visual { padding: 6px 4px 12px !important; gap: 12px !important; }
+    .hero-visual .book-card { flex: 0 0 270px; }
+    .hero-visual .book-inner { padding: 10px 14px; gap: 12px; }
+    .hero-visual .book-cover { width: 34px; height: 44px; font-size: 1.05rem; }
+    .shop-section { padding: 14px 48px 24px !important; }
+    .shop-section .section-eyebrow { display: none; }
+    .shop-section .section-title { font-size: 1.6rem !important; margin-bottom: 8px !important; }
+    .shop-section .section-sub { display: none; }
+    .filter-bar { margin-bottom: 10px !important; }
+    .scroll-hint { margin: 0 0 6px !important; }
+    .product-grid { padding-bottom: 12px !important; }
+    .card-cover { height: clamp(150px, 22vh, 230px); aspect-ratio: auto !important; padding: 10px 0 !important; }
+    .card-cover .bk { height: 100%; width: auto !important; aspect-ratio: 3 / 4.2; }
+    @media (max-width: 960px) {
+      .hero { padding: 14px 20px 6px !important; }
+      .shop-section { padding: 10px 20px 20px !important; }
+      .hero-visual .book-card { flex-basis: 78vw; }
+    }
+    /* ── COMPACT: About and everything below ── */
+    .about-strip { padding: 20px 48px !important; gap: 24px !important; }
+    .author-avatar { width: 64px; height: 64px; font-size: 1.4rem; }
+    .about-name { font-size: 1.25rem !important; }
+    .about-title { font-size: 0.7rem; margin-bottom: 6px; }
+    .about-bio { font-size: 0.8rem; line-height: 1.5; max-width: 760px; }
+    .about-bio br { display: none; }
+    .about-tags { margin-top: 8px; gap: 6px; }
+    .about-tag { padding: 2px 9px !important; font-size: 0.7rem !important; }
+    .payout-section { padding: 24px 48px !important; }
+    .payout-intro { margin-bottom: 14px !important; max-width: 760px; }
+    .payout-intro .section-sub { font-size: 0.8rem; }
+    .payout-section .section-title, .pub-section .section-title, .reviews-section .section-title { font-size: 1.35rem !important; margin-bottom: 6px !important; }
+    .section-eyebrow { font-size: 0.66rem !important; margin-bottom: 4px !important; }
+    .payout-card { padding: 16px 18px !important; }
+    .payout-card .payout-logo { font-size: 1.1rem; margin-bottom: 4px; }
+    .payout-card h3 { font-size: 1rem !important; margin-bottom: 4px !important; }
+    .payout-card p, .payout-card li { font-size: 0.76rem !important; line-height: 1.4 !important; }
+    .payout-card ul { gap: 4px; margin-bottom: 10px; }
+    .payout-section > div[style*="grid"] { margin-bottom: 0 !important; gap: 14px !important; }
+    .pub-section { padding: 24px 48px !important; }
+    .pub-section .section-sub { font-size: 0.8rem; margin-bottom: 10px !important; }
+    .pub-stats { gap: 24px; margin: 10px 0 12px !important; padding: 0 !important; }
+    .pub-stat-num { font-size: 1.3rem !important; }
+    .pub-stat-label { font-size: 0.66rem !important; }
+    .pub-card { padding: 12px 16px !important; }
+    .pub-grid { padding-bottom: 12px !important; }
+    .pub-grid .pub-card, .pub-grid .pub-card.pub-hidden { flex-basis: 300px; }
+    .pub-title { font-size: 0.9rem !important; }
+    .reviews-section { padding: 24px 48px !important; }
+    .review-grid { margin-top: 12px !important; gap: 12px !important; }
+    .review-card { padding: 14px 16px !important; }
+    .review-text { font-size: 0.78rem !important; line-height: 1.5 !important; margin-bottom: 10px !important; }
+    .review-stars { margin-bottom: 6px !important; }
+    footer { padding: 16px 48px !important; }
+    footer p, .footer-links a { font-size: 0.75rem; }
+    @media (max-width: 960px) {
+      .about-strip, .payout-section, .pub-section, .reviews-section { padding-left: 20px !important; padding-right: 20px !important; }
+      footer { padding: 16px 20px !important; }
+    }
+    /* reviews scroll sideways */
+    .review-grid { display: flex !important; overflow-x: auto; gap: 14px !important; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 4px 4px 14px; }
+    .review-grid .review-card { flex: 0 0 440px; scroll-snap-align: start; }
+    .review-grid::-webkit-scrollbar { height: 8px; }
+    .review-grid::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .review-grid::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+    .review-wrap { position: relative; }
+    .review-wrap .scroll-btn { top: 42%; }
+    @media (max-width: 760px) { .review-grid .review-card { flex-basis: 82vw; } .review-wrap .scroll-btn { display: none; } }
+    .about-bio { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .about-bio.open { display: block; overflow: visible; }
+    .about-bio.open br { display: block; }
+    .about-more { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 4px 0; color: var(--gold); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .about-more .more-ico { transition: transform 0.2s; }
+    /* payment cards scroll sideways */
+    .pay-row { display: flex !important; overflow-x: auto; gap: 14px !important; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 14px 4px 14px !important; max-width: none !important; margin: 0 !important; }
+    .pay-row .payout-card { flex: 0 0 420px; scroll-snap-align: start; }
+    .pay-row::-webkit-scrollbar { height: 8px; }
+    .pay-row::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .pay-row::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+    .pay-wrap { position: relative; }
+    .pay-wrap .scroll-btn { top: 45%; }
+    @media (max-width: 760px) { .pay-row .payout-card { flex-basis: 82vw; } .pay-wrap .scroll-btn { display: none; } }
+    /* smaller payment cards; details behind Read more */
+    .pay-row .payout-card { flex: 0 0 300px !important; padding: 12px 16px !important; }
+    .pay-row .payout-logo { display: inline-block; margin-right: 8px; font-size: 1.1rem; }
+    .pay-row .payout-name { display: inline-block; font-size: 0.95rem !important; margin-bottom: 2px; }
+    .pay-row .payout-tagline { display: none; }
+    .pay-row .payout-features { display: none; }
+    .payout-card.open .payout-tagline { display: block; margin: 6px 0 !important; }
+    .payout-card.open .payout-features { display: flex; margin: 6px 0 8px !important; }
+    .pay-row .payout-link { padding: 8px 12px !important; font-size: 0.8rem !important; }
+    .pay-row .pay-more { display: flex; margin: 4px 0 8px; }
+    .pay-more, .rev-more { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 2px 0; color: var(--gold); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .pay-more .more-ico, .rev-more .more-ico { width: 20px; height: 20px; font-size: 0.8rem; transition: transform 0.2s; }
+    .review-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px !important; }
+    .review-text.open { display: block; overflow: visible; }
+    .review-grid .review-card { flex-basis: 340px !important; }
+    .rev-more { margin-bottom: 8px; }
+    .pay-row .payout-card { position: relative; margin-top: 8px; }
+    .pay-row .payout-card.recommended::after { top: -9px !important; right: 12px !important; font-size: 0.58rem !important; padding: 2px 8px !important; border-radius: 3px !important; }
+    /* centred one-line hero */
+    .hero { grid-template-columns: 1fr !important; justify-items: center; text-align: center; padding: 14px 48px 8px !important; gap: 6px !important; }
+    .hero h1 br { display: none; }
+    .hero h1 { white-space: nowrap; font-size: clamp(1.8rem, 5vw, 2.8rem) !important; }
+    .hero-tag { margin-bottom: 8px; }
+    .hero-byline { margin-bottom: 8px; }
+    .hero-ctas { justify-content: center; }
+    .hero-visual { width: 100%; max-width: 900px; justify-content: safe center; padding: 4px 4px 8px !important; }
+    .hero-visual .book-card { flex-basis: 280px; text-align: left; }
+    @media (max-width: 960px) { .hero { padding: 12px 16px 6px !important; } }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg class="nav-logo-mark" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M36 54 C28 54 14 50 10 44 L10 22 C14 28 28 32 36 32 C44 32 58 28 62 22 L62 44 C58 50 44 54 36 54Z" fill="#9A7418" opacity="0.12"/>
+      <path d="M36 52 C28 52 15 48 11 43 L11 23 C15 28 28 31 36 31" stroke="#9A7418" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 52 C44 52 57 48 61 43 L61 23 C57 28 44 31 36 31" stroke="#9A7418" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="36" y1="31" x2="36" y2="52" stroke="#9A7418" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="24" y1="36" x2="24" y2="46" stroke="#1B2A22" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="20" y1="39" x2="28" y2="39" stroke="#1B2A22" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <polyline points="40,41 43,41 45,36 47,46 49,38 51,41 54,41" stroke="#1B2A22" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+      <path d="M22 20 Q36 14 50 20" stroke="#9A7418" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Dr. Minini Knowledge Store</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#shop">PDFs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#payout">Buy Now</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    📚 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-text">
+    <div class="hero-tag">📄 Instant PDF Downloads</div>
+    <h1>Knowledge <br />worth <em>keeping.</em></h1>
+    <p class="hero-byline">by Dr. Minini</p>
+    <p class="hero-desc">
+      Carefully researched guides, study resources, and professional frameworks — written to be read once and referenced forever. Every PDF is yours to keep, print, and share.
+    </p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-gold">Browse PDFs</a>
+      <a href="#about" class="btn-outline">About the author</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-num">2,400+</div>
+        <div class="trust-label">Readers worldwide</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">18</div>
+        <div class="trust-label">Published guides</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">4.9★</div>
+        <div class="trust-label">Average rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="book-card">
+      <div class="book-spine"></div>
+      <div class="book-inner">
+        <div class="book-cover" style="background:rgba(74,124,95,0.1)">🩺</div>
+        <div class="book-info">
+          <div class="book-title">Sexual Health & STI Prevention</div>
+          <div class="book-pages">Premium Edition · PDF</div>
+        </div>
+        <div class="book-price">₦8,500</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-spine"></div>
+      <div class="book-inner">
+        <div class="book-cover" style="background:rgba(154,116,24,0.1)">💬</div>
+        <div class="book-info">
+          <div class="book-title">The Talking Stage Survival Guide</div>
+          <div class="book-pages">Complete Bundle · PDF</div>
+        </div>
+        <div class="book-price">₦9,500</div>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-spine"></div>
+      <div class="book-inner">
+        <div class="book-cover" style="background:rgba(154,116,24,0.1)">✝️</div>
+        <div class="book-info">
+          <div class="book-title">Spiritual Growth for Busy People</div>
+          <div class="book-pages">100 pages · PDF</div>
+        </div>
+        <div class="book-price">₦6,500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop-section" id="shop">
+  <div class="section-eyebrow">PDF Library</div>
+  <h2 class="section-title">All eBooks by Dr. Minini</h2>
+  <p class="section-sub">Instant download. No subscription required. Yours forever.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('spirituality', this)">Faith &amp; Spirituality</button>
+    <button class="filter-btn" onclick="filterProducts('health', this)">Medicine &amp; Health</button>
+    <button class="filter-btn" onclick="filterProducts('relationships', this)">Love &amp; Relationships</button>
+    <button class="filter-btn" onclick="filterProducts('finance', this)">Wealth &amp; Finance</button>
+  </div>
+
+  <div class="scroll-hint">Swipe or scroll sideways to see more →</div>
+  <div class="grid-wrap">
+    <button class="scroll-btn left" onclick="scrollGrid(-1)" aria-label="Scroll left">‹</button>
+    <div class="product-grid" id="productGrid"></div>
+    <button class="scroll-btn right" onclick="scrollGrid(1)" aria-label="Scroll right">›</button>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div class="about-strip" id="about">
+  <div class="author-avatar">M</div>
+  <div class="about-text">
+    <div class="about-name">Dr. Minini Odimabo</div>
+    <div class="about-title">Pastor · Medical Doctor · Researcher · Author</div>
+    <p class="about-bio" id="aboutBio">
+      I am a Pastor, medical doctor, and researcher based in Rivers State, Nigeria. I am a researcher at RSUTH and UPTH.<br /><br />
+      The Dr. Minini Knowledge Store exists because the guidance people need — on health, faith, relationships, and money — is too often locked behind expensive consultations or dense textbooks, and rarely written with Nigerians in mind. As a Pastor, medical doctor, and researcher, I write guides that are medically grounded, spiritually rooted, and practical enough to use the same day you download them.
+    </p>
+    <button class="about-more" onclick="toggleAbout(this)"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+    <div class="about-tags">
+      <span class="about-tag">Pastor</span>
+      <span class="about-tag">Medical Doctor</span>
+      <span class="about-tag">Researcher</span>
+      <span class="about-tag">Author</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SHOP ── -->
+
+
+<!-- ── FAITH SECTION ── -->
+<!-- ── PAYOUT SECTION ── -->
+<section class="payout-section" id="payout">
+  <div class="payout-intro">
+    <div class="section-eyebrow">Shop</div>
+    <h2 class="section-title">Get your copy</h2>
+    <p class="section-sub" style="margin-bottom:0">
+      Choose your store based on where you are. Nigerian buyers pay in Naira via Selar. International buyers pay in USD via Gumroad. Instant delivery either way.
+    </p>
+  </div>
+
+  <div class="pay-wrap">
+  <button class="scroll-btn left" onclick="scrollEl('payRow',-1)" aria-label="Scroll left">‹</button>
+  <div class="pay-row" id="payRow">
+    <!-- Selar card -->
+    <div class="payout-card recommended">
+      <div class="payout-logo">🇳🇬</div>
+      <div class="payout-name">Nigerian Buyers — Selar</div>
+      <div class="payout-tagline">Pay in Naira with your Nigerian card or bank transfer. Instant PDF delivery after payment.</div>
+      <ul class="payout-features">
+        <li>Naira payments (card &amp; bank transfer)</li>
+        <li>Instant PDF delivery</li>
+        <li>Secure checkout powered by Selar</li>
+        <li>Support via Instagram @only_one_doc_mi</li>
+      </ul>
+      <button class="pay-more" onclick="toggleMore(this,'card')"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+      <a href="https://selar.com/m/drmininistore" target="_blank" class="payout-link">Shop on Selar →</a>
+    </div>
+
+    <!-- Gumroad card -->
+    <div class="payout-card">
+      <div class="payout-logo">🌍</div>
+      <div class="payout-name">International Buyers — Gumroad</div>
+      <div class="payout-tagline">Pay in USD with any card or PayPal. Available to buyers anywhere in the world.</div>
+      <ul class="payout-features">
+        <li>USD payments (card &amp; PayPal)</li>
+        <li>Instant PDF delivery</li>
+        <li>Secure checkout powered by Gumroad</li>
+        <li>Support via Instagram @only_one_doc_mi</li>
+      </ul>
+      <button class="pay-more" onclick="toggleMore(this,'card')"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+      <a href="https://drminini.gumroad.com" target="_blank" class="payout-link">Shop on Gumroad →</a>
+    </div>
+  </div>
+  <button class="scroll-btn right" onclick="scrollEl('payRow',1)" aria-label="Scroll right">›</button>
+  </div>
+
+</section>
+
+<!-- ── PUBLICATIONS ── -->
+<section class="pub-section" id="research">
+  <div class="section-eyebrow">Peer-Reviewed Research</div>
+  <h2 class="section-title">Published Work</h2>
+  <p style="color:var(--ivory-dim);max-width:560px;margin-top:12px;font-size:0.92rem;">
+    18 peer-reviewed publications in international journals covering reproductive health, physiology, public health, and clinical science.
+  </p>
+  <div class="pub-stats">
+    <div class="pub-stat-item"><div class="pub-stat-num">18</div><div class="pub-stat-label">Publications</div></div>
+    <div class="pub-stat-item"><div class="pub-stat-num">8+</div><div class="pub-stat-label">Journals</div></div>
+    <div class="pub-stat-item"><div class="pub-stat-num">2023–25</div><div class="pub-stat-label">Active Years</div></div>
+  </div>
+  <div class="pub-wrap">
+  <button class="scroll-btn left" onclick="scrollEl('pubGrid',-1)" aria-label="Scroll left">‹</button>
+  <div class="pub-grid" id="pubGrid">
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Rising Trend of Infertility Among Young Married Women in South-South</div><div class="pub-journal">Texas Journal of Medical Science, 41: 6–11</div></a>
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Psychological Factors Determining Lack of Sexual Urge Among Females in South-South</div><div class="pub-journal">Western European Journal of Medicine and Medical Science, 3(2): 42–47</div></a>
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Ascertaining the Level of Awareness Towards the Determinants of Delayed Menstrual Period Among Tertiary Students in South-South</div><div class="pub-journal">Web of Medicine: Journal of Medicine, Practice and Nursing, 3(2): 348–354</div></a>
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Effect of Banana, Apple, and Pineapple on Gonadotropic Hormones in Male Wistar Rats Treated with Monosodium Glutamate</div><div class="pub-journal">Research in Biological Sciences, 8(2): 1–7</div></a>
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Effect of Banana, Apple, and Pineapple on Sex Hormones in Male Wistar Rats Treated with Monosodium Glutamate</div><div class="pub-journal">World Bulletin of Public Health, 43: 137–141</div></a>
+    <a class="pub-card" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Reversing Health Sector Brain Drain Among Medical Students and House Officers in South-South Nigeria</div><div class="pub-journal">Saudi Journal of Medicine, 10(2): 72–76</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Spatial Patterns of Particulate Matter and Respiratory Health Risks in Parts of Port Harcourt Metropolis</div><div class="pub-journal">Saudi Journal of Medicine, 10(5): 227–232</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Awareness and Perceptions of Residents of Port Harcourt on Health Effects of Pollutants from Vehicular Emissions</div><div class="pub-journal">Scholars Journal of Applied Medical Sciences, 13(4): 887–892</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Morphometry and Morphology of the External Ear of Omumu Indigenes in Rivers State, Nigeria</div><div class="pub-journal">Scholars Bulletin, 11(4): 1–8</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Descriptive Study of Hairline Patterns Amongst Etche People of Rivers State, Nigeria</div><div class="pub-journal">Scholars International Journal of Anatomy and Physiology, 8(2): 45–54</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Stature Estimation from Upper Limb Measurements in Healthy and Obese Children</div><div class="pub-journal">Asian Journal of Research in Nursing and Health, 8(1): 204–212</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Prevalence and Predictors of Obesity in School Children in Esan Community of Edo State, Nigeria</div><div class="pub-journal">Asian Journal of Medical Principles and Clinical Practice, 8(1): 292–299</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2025</div><div class="pub-title">Insights on Integrated Mobile Health Intervention on Socio-Demographic Characteristics in Relation to Medication Adherence</div><div class="pub-journal">Cross Current International Journal of Medical and Biosciences, 7(3)</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2024</div><div class="pub-title">Evaluation of Alterations in Basic Cardiac Functions in Operators of Artisanal Refineries in Rivers State, Nigeria</div><div class="pub-journal">Scholars Journal of Applied Medical Sciences, 12(4): 325–330</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2024</div><div class="pub-title">Assessment of Blood Gas Pattern Amongst Artisanal Refinery Operators in Rivers State, Nigeria</div><div class="pub-journal">Saudi Journal of Medicine, 9(3): 73–78</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2023</div><div class="pub-title">Preferred Method of Delivery Amongst Women of Reproductive Age in South-South Nigeria</div><div class="pub-journal">Scholars International Journal of Obstetrics and Gynecology, 6(7): 312–315</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2023</div><div class="pub-title">Cashless Policy as Determinant of Sexual Exploitation Among Women in South-South Nigeria</div><div class="pub-journal">East African Scholars Journal of Medicine and Surgery, 5(5): 54–58</div></a>
+    <a class="pub-card pub-hidden" href="https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AERr9JGfwbZx804zovGa5lhMkZfScFqw6L829WVDW2shVZ89gE-gKCgYsmp04fyObRwv6-Ho_Gr-rS97RqUY8A&user=M93jJqoAAAAJ" target="_blank" rel="noopener"><div class="pub-year">2023</div><div class="pub-title">Effects of Cashless Policy on Reproductive Activity Among Married Women in Urban Areas of South-South Nigeria</div><div class="pub-journal">International Journal of Pharmaceutical and Bio-Medical Science, 3(7): 376–380</div></a>
+  </div>
+  <button class="scroll-btn right" onclick="scrollEl('pubGrid',1)" aria-label="Scroll right">›</button>
+  </div>
+  <div class="pub-show-more">
+    <button class="pub-toggle-btn" id="pubToggle" onclick="togglePubs()">Show all 18 publications ↓</button>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews-section" id="reviews">
+  <div class="section-eyebrow">Reader Reviews</div>
+  <h2 class="section-title">What readers say</h2>
+  <div class="review-wrap">
+  <button class="scroll-btn left" onclick="scrollEl('reviewGrid',-1)" aria-label="Scroll left">‹</button>
+  <div class="review-grid" id="reviewGrid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Sexual Health & STI Prevention guide is frank, thorough, and written in language anyone can understand. Finally a resource that doesn't talk down to you — this is the guide I wish existed years ago."</p>
+      <button class="rev-more" onclick="toggleMore(this,'prev')"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+      <div class="review-author">
+        <div class="review-avatar" style="background:rgba(154,116,24,0.15);color:var(--gold)">T</div>
+        <div>
+          <div class="review-name">Tanya O.</div>
+          <div class="review-role">Medical Student, Year 4</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"From Filtration to Urine Formation is exactly what I needed before my physiology exams. Dr. Minini breaks down concepts I'd been struggling with for months — the workbook diagrams are worth it alone."</p>
+      <button class="rev-more" onclick="toggleMore(this,'prev')"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+      <div class="review-author">
+        <div class="review-avatar" style="background:rgba(74,124,95,0.15);color:var(--sage)">K</div>
+        <div>
+          <div class="review-name">Kwame A.</div>
+          <div class="review-role">Postgraduate Researcher</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Talking Stage Survival Guide is uncomfortably accurate. I read it between situationships and it genuinely helped me set better standards. The workbook is what makes it — very practical."</p>
+      <button class="rev-more" onclick="toggleMore(this,'prev')"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+      <div class="review-author">
+        <div class="review-avatar" style="background:rgba(124,158,133,0.15);color:#7C9E85">P</div>
+        <div>
+          <div class="review-name">Priya S.</div>
+          <div class="review-role">Healthcare Administrator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="scroll-btn right" onclick="scrollEl('reviewGrid',1)" aria-label="Scroll right">›</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Dr. Minini <span>·</span> Knowledge Store</div>
+  <p>© 2026 Dr. Minini. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- ── CART PANEL ── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Your PDFs</h2>
+    <button class="close-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty-state" id="cartEmpty">
+      <div class="cart-empty-icon">📚</div>
+      <div class="cart-empty-text">Your cart is empty.<br />Add a PDF to get started.</div>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="checkout-btn" onclick="checkout()">Pay now — secure checkout</button>
+    <div class="checkout-note">🔒 Instant PDF delivery · Powered by your payment provider</div>
+    <div class="checkout-provider" id="payoutNote">Secure checkout via Selar · Instant PDF delivery</div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ── PRODUCTS ── */
+  const PRODUCTS = [
+    { id:1, name:'Sexual Health & STI Prevention for Adults — Premium Edition', category:'health', desc:'A frank, medically accurate guide to sexual health — covering STI types, transmission, prevention, testing, and treatment in plain language written for Nigerian adults.', price:8500, pages:null, emoji:'🩺', badge:'new', bg:'rgba(74,124,95,0.1)', url:'https://selar.com/407e1uj1y1', gumroad:'https://drminini.gumroad.com/l/sexualhealth' },
+    { id:2, name:'The Disease Prevention Playbook', category:'health', desc:'A doctor\'s practical guide to preventing the most common diseases — lifestyle changes, early warning signs, and evidence-based habits that keep you well before illness finds you.', price:6000, pages:null, emoji:'🛡️', badge:null, bg:'rgba(124,158,133,0.1)', url:'https://selar.com/0931tbj188', gumroad:'https://drminini.gumroad.com/l/diseaseprevention' },
+    { id:3, name:'The Talking Stage Survival Guide — Complete Bundle (PDF Workbook + eBook)', category:'relationships', desc:'Everything you need to navigate the talking stage with confidence — an eBook that explains the rules and a workbook that helps you apply them. Know your worth before you commit.', price:9500, pages:null, emoji:'💬', badge:'best', bg:'rgba(154,116,24,0.1)', url:'https://selar.com/lemt11z7i7', gumroad:'https://drminini.gumroad.com/l/talkingstage' },
+    { id:4, name:'From Filtration to Urine Formation — Complete Bundle (PDF Workbook + eBook)', category:'health', desc:'A deep-dive into renal physiology — how the kidneys filter blood, regulate fluid balance, and produce urine. Includes a workbook with diagrams and practice questions for students and clinicians.', price:9789, pages:null, emoji:'🫘', badge:'new', bg:'rgba(74,124,95,0.1)', url:'https://selar.com/yl188910c8', gumroad:'https://drminini.gumroad.com/l/urineformation' },
+    { id:5, name:'Spiritual Growth for Busy People — 100-Page Guide + 21-Day Growth Workbook (PDF)', category:'spirituality', desc:'A complete spiritual growth system for people with full lives — a 100-page guide rooted in scripture, paired with a 21-day workbook that builds real, daily momentum with God.', price:6500, pages:100, emoji:'✝️', badge:'best', bg:'rgba(154,116,24,0.1)', url:'https://selar.com/49771w7377', gumroad:'https://drminini.gumroad.com/l/spiritualgrowth' },
+    { id:6, name:'Foundations of Human Physiology and Blood', category:'health', desc:'A study guide to normal body function and blood physiology — blood composition and its roles in transport, protection and regulation — for medical, nursing, physiology, biomedical and allied health students.', pages:null, emoji:'🩸', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:12000, url:'https://selar.com/w185c03q38', gumroad:'https://drminini.gumroad.com/l/cqrzpj'}, {fmt:'EPUB', price:8000, url:'https://selar.com/z6g86nh76z', gumroad:'https://drminini.gumroad.com/l/kmeyqj'}] },
+    { id:7, name:'Foundations of Human Physiology: Cells, Control, Excitable Tissue and Blood', category:'health', desc:'A student-focused guide to cell physiology, how the body regulates its functions, nerve and muscle (excitable tissue), and blood. Built for medical, nursing, physiology and allied health revision.', pages:null, emoji:'🧪', badge:'new', bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:12000, url:'https://selar.com/n2479so839', gumroad:'https://drminini.gumroad.com/l/hahpvi'}, {fmt:'EPUB', price:8000, url:'https://selar.com/22v66057i0', gumroad:'https://drminini.gumroad.com/l/rmogpc'}] },
+    { id:8, name:'Genetics and Molecular Physiology — 2nd Edition', category:'health', desc:'From DNA to cellular function — genes and DNA, protein synthesis, cell signalling and the molecular mechanisms of disease, explained for medical, nursing, biomedical and biology students.', pages:null, emoji:'🧬', badge:'new', bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:7999, url:'https://selar.com/s2420r68ez', gumroad:'https://drminini.gumroad.com/l/jxnxgd'}, {fmt:'EPUB', price:5999, url:'https://selar.com/5171419159', gumroad:'https://drminini.gumroad.com/l/ldsur'}] },
+    { id:9, name:'Applied Anatomy and Physiology', category:'health', desc:'The essential principles of human anatomy and physiology — how body structures relate to their functions and how organ systems work together. For medical, nursing and health science students.', pages:null, emoji:'🫀', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:9500, url:'https://selar.com/u6975p7m77', gumroad:'https://drminini.gumroad.com/l/qnejxv'}, {fmt:'EPUB', price:6500, url:'https://selar.com/922m26e612', gumroad:'https://drminini.gumroad.com/l/frexcp'}] },
+    { id:10, name:'Applied Anatomy, Physiology and Pathophysiology', category:'health', desc:'Links normal anatomy and physiology with the changes that occur in disease — structures, functions, pathophysiology and clinical relevance. A study and revision guide for health science students.', pages:null, emoji:'🫁', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:9500, url:'https://selar.com/lw6529q8k8', gumroad:'https://drminini.gumroad.com/l/qbacm'}, {fmt:'EPUB', price:6500, url:'https://selar.com/2b1293l722', gumroad:'https://drminini.gumroad.com/l/afubab'}] },
+    { id:11, name:'Neuroendocrinology Made Understandable — Premium Edition', category:'health', desc:'How the nervous and endocrine systems work together — the brain–hormone connection, the hypothalamus and pituitary gland, and hormonal regulation — explained in simple terms.', pages:null, emoji:'🧠', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:16000, url:'https://selar.com/661996744o', gumroad:'https://drminini.gumroad.com/l/zjkzjy'}, {fmt:'EPUB', price:12500, url:'https://selar.com/921999t561', gumroad:'https://drminini.gumroad.com/l/aowzfq'}] },
+    { id:12, name:'The Visual Guide to Excitable Tissue Physiology', category:'health', desc:'A visual guide to how nerve and muscle respond to electrical and chemical signals — resting membrane potential, action potentials, synaptic transmission and muscle excitability.', pages:null, emoji:'⚡', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:12500, url:'https://selar.com/69y996941b', gumroad:'https://drminini.gumroad.com/l/cqbyex'}, {fmt:'EPUB', price:7500, url:'https://selar.com/967n9l7221', gumroad:'https://drminini.gumroad.com/l/vejuc'}] },
+    { id:13, name:'The Visual Guide to Basic Immune Physiology — Premium Edition', category:'health', desc:'A visual, step-by-step introduction to immunology — innate and adaptive immunity, immune cells, antigens and antibodies, lymphoid organs and immunological memory.', pages:null, emoji:'🛡️', badge:null, bg:'rgba(74,124,95,0.1)', variants:[{fmt:'PDF', price:9500, url:'https://selar.com/2rg62lu696', gumroad:'https://drminini.gumroad.com/l/ljkhkx'}, {fmt:'EPUB', price:6500, url:'https://selar.com/2d13626dn6', gumroad:'https://drminini.gumroad.com/l/dljon'}] },
+  ];
+
+  /* ── CARD FOOTER (price + buy buttons) ── */
+  const fmtChoice = {};
+  function footerHTML(p) {
+    const o = p.variants ? p.variants[fmtChoice[p.id] || 0] : p;
+    return `
+            <div class="card-price">
+              ${o.oldPrice ? `<span class="old">₦${o.oldPrice.toLocaleString()}</span>` : ''}₦${o.price.toLocaleString()}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              ${o.url ? `<button class="add-btn" onclick="window.open('${o.url}','_blank')" title="Buy in Naira">🇳🇬 Selar</button>` : `<button class="add-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">Add to cart</button>`}
+              ${o.gumroad ? `<button class="add-btn" style="background:transparent;border:1px solid var(--border2);color:var(--ivory-dim);" onclick="window.open('${o.gumroad}','_blank')" title="Buy in USD">🌍 Gumroad</button>` : ''}
+            </div>`;
+  }
+
+  function selectFormat(id, idx) {
+    fmtChoice[id] = idx;
+    const p = PRODUCTS.find(x => x.id === id);
+    document.getElementById('foot-' + id).innerHTML = footerHTML(p);
+    document.getElementById('icon-' + id).setAttribute('data-fmt', p.variants[idx].fmt);
+    const cf = document.getElementById('fmt-' + id); if (cf) cf.textContent = p.variants[idx].fmt;
+    document.querySelectorAll('[data-id="' + id + '"] .fmt-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  }
+
+  /* ── RENDER PRODUCTS ── */
+  /* Cover images: add  id: 'data:image/jpeg;base64,...'  or a file path like 'covers/6.jpg' */
+  const COVERS = {};
+
+  /* ── DESIGNED BOOK COVERS (auto-generated; a real image in COVERS overrides) ── */
+  const COVER_STYLES = {
+    1:['#5B1A2E','#2E0B17','#E8B4A0'], 2:['#14503A','#0A2A1E','#E9D28A'], 3:['#7A2250','#3F0F2A','#F4C6DA'],
+    4:['#7A1F1F','#3A0D0D','#F2B8A2'], 5:['#2B2F6B','#12153A','#E6CF8A'], 6:['#8A1C24','#430B10','#F6D5C8'],
+    7:['#0F4C5C','#062A33','#BFE6E8'], 8:['#1E5A3C','#0B2E1E','#CDE8A8'], 9:['#17375E','#0A1B33','#BFD7F2'],
+   10:['#3B2A6B','#1B1236','#D7C6F2'],11:['#6B2D7A','#331238','#F0C6F5'],12:['#B24A12','#5A2406','#FBE0B8'],
+   13:['#0E6B5B','#053A31','#C5F0E3']
+  };
+  function coverHTML(p) {
+    const st = COVER_STYLES[p.id] || ['#1B3A2A','#0B1D14','#E6CF8A'];
+    let main = p.name, sub = '';
+    const m = p.name.match(/^(.*?)\s+[—:]\s+(.*)$/);
+    if (m) { main = m[1]; sub = m[2]; }
+    sub = sub.replace(/\s*\((PDF[^)]*)\)/, '');
+    const edition = (/Premium Edition/.test(p.name) ? 'Premium Edition' : /2nd Edition/.test(p.name) ? '2nd Edition' : '');
+    if (/^(Premium|2nd) Edition$/.test(sub)) sub = '';
+    main = main.replace(/\s*[—-]\s*Premium Edition/, '').replace(/\s*[—-]\s*2nd Edition/, '');
+    const fs = main.length > 46 ? 0.72 : main.length > 30 ? 0.84 : 1.0;
+    return `<div class="bk" style="--c1:${st[0]};--c2:${st[1]};--ac:${st[2]}">
+      <div class="bk-spine"></div>
+      <div class="bk-in">
+        <div class="bk-top">DR. MININI KNOWLEDGE STORE</div>
+        <div class="bk-emblem">${p.emoji}</div>
+        <div class="bk-rule"></div>
+        <div class="bk-title" style="font-size:${fs}rem">${main}</div>
+        ${sub ? `<div class="bk-sub">${sub}</div>` : ''}
+        ${edition ? `<div class="bk-ed">${edition}</div>` : ''}
+        <div class="bk-author">Dr. Minini Odimabo</div>
+      </div></div>`;
+  }
+
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('productGrid');
+    const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+    grid.innerHTML = list.map(p => `
+      <div class="pdf-card has-cover" data-id="${p.id}">
+        <div class="card-cover">
+          ${COVERS[p.id] ? `<img src="${COVERS[p.id]}" alt="${p.name} cover" loading="lazy">` : `${coverHTML(p)}`}
+          ${p.variants ? `<span class="cover-fmt" id="fmt-${p.id}">${p.variants[fmtChoice[p.id]||0].fmt}</span>` : '<span class="cover-fmt">PDF</span>'}
+          ${p.badge ? `<span class="card-badge badge-${p.badge}">${p.badge === 'best' ? 'Bestseller' : p.badge === 'new' ? 'New' : 'Sale'}</span>` : ''}
+        </div>
+        <div class="card-header">
+          <div class="card-icon" id="icon-${p.id}" style="background:${p.bg}"${p.variants ? ` data-fmt="${p.variants[fmtChoice[p.id]||0].fmt}"` : ''}>
+            <span class="card-icon-emoji">${p.emoji}</span>
+          </div>
+          ${p.badge ? `<span class="card-badge badge-${p.badge}">${p.badge === 'best' ? 'Bestseller' : p.badge === 'new' ? 'New' : 'Sale'}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.category.replace('spirituality','Faith & Spirituality').replace('health','Medicine & Health').replace('relationships','Love & Relationships').replace('finance','Wealth & Finance')}</div>
+          <div class="card-title">${p.name}</div>
+          <div class="card-desc" id="desc-${p.id}">${p.desc}</div>
+          <button class="more-btn" onclick="toggleDesc(${p.id}, this)" aria-expanded="false"><span class="more-ico">⌄</span> <span class="more-txt">Read more</span></button>
+          <div class="card-meta">
+            ${p.pages ? `<span class="card-meta-item">📄 ${p.pages} pages</span>` : ''}
+            <span class="card-meta-item">⬇️ Instant download</span>
+          </div>
+          ${p.variants ? `<div class="fmt-toggle">${p.variants.map((x,i)=>`<button class="fmt-btn${i===(fmtChoice[p.id]||0)?' active':''}" onclick="selectFormat(${p.id},${i})">${x.fmt}</button>`).join('')}</div>` : ''}
+          <div class="card-footer-row" id="foot-${p.id}">
+            ${footerHTML(p)}
+          </div>
+        </div>
+      </div>
+    `).join('');
+    // re-mark already-carted items
+    cart.forEach(item => markAdded(item.id));
+  }
+
+  function toggleDesc(id, btn) {
+    const d = document.getElementById('desc-' + id);
+    const open = d.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.querySelector('.more-txt').textContent = open ? 'Show less' : 'Read more';
+    btn.querySelector('.more-ico').style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  function toggleAbout(btn) {
+    const b = document.getElementById('aboutBio');
+    const open = b.classList.toggle('open');
+    btn.querySelector('.more-txt').textContent = open ? 'Show less' : 'Read more';
+    btn.querySelector('.more-ico').style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  function toggleMore(btn, target) {
+    const t = target === 'card' ? btn.closest('.payout-card') : btn.previousElementSibling;
+    const open = t.classList.toggle('open');
+    btn.querySelector('.more-txt').textContent = open ? 'Show less' : 'Read more';
+    btn.querySelector('.more-ico').style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  function scrollEl(id, dir) {
+    const g = document.getElementById(id);
+    g.scrollBy({ left: dir * Math.max(340, g.clientWidth * 0.8), behavior: 'smooth' });
+  }
+
+  function scrollGrid(dir) {
+    const g = document.getElementById('productGrid');
+    g.scrollBy({ left: dir * Math.max(340, g.clientWidth * 0.8), behavior: 'smooth' });
+  }
+
+  function filterProducts(cat, el) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderProducts(cat);
+    document.getElementById('productGrid').scrollLeft = 0;
+  }
+
+  /* ── CART ── */
+  let cart = [];
+
+  function markAdded(id) {
+    const btn = document.getElementById('btn-' + id);
+    if (btn) { btn.textContent = 'In cart ✓'; btn.classList.add('added'); btn.disabled = true; }
+  }
+
+  function addToCart(id) {
+    if (cart.find(i => i.id === id)) return;
+    const p = PRODUCTS.find(p => p.id === id);
+    cart.push(p);
+    markAdded(id);
+    updateCartUI();
+    showToast('📚 "' + p.name + '" added to cart');
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    const btn = document.getElementById('btn-' + id);
+    if (btn) { btn.textContent = 'Add to cart'; btn.classList.remove('added'); btn.disabled = false; }
+    const fbtn = document.getElementById('fbtn-' + id);
+    if (fbtn) { fbtn.textContent = 'Add to cart'; fbtn.classList.remove('added'); fbtn.disabled = false; }
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const count = cart.length;
+    document.getElementById('cartCount').textContent = count;
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    document.getElementById('cartSubtotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+
+    const itemsEl = document.getElementById('cartItems');
+    document.getElementById('cartEmpty').style.display = count === 0 ? 'block' : 'none';
+    itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+    cart.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <div class="ci-icon" style="background:${p.bg}">${p.emoji}</div>
+        <div style="flex:1;min-width:0">
+          <div class="ci-name">${p.name}</div>
+          <div class="ci-price">$${p.price}</div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart(${p.id})" title="Remove">✕</button>
+      `;
+      itemsEl.appendChild(div);
+    });
+  }
+
+  function toggleCart() {
+    const panel = document.getElementById('cartPanel');
+    const overlay = document.getElementById('cartOverlay');
+    const open = panel.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  function checkout() {
+    if (cart.length === 0) { showToast('Your cart is empty — add a PDF first'); return; }
+    showToast('Redirecting to secure checkout…');
+    setTimeout(() => window.open('https://selar.com/m/drmininistore', '_blank'), 800);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ── PUBLICATIONS TOGGLE ── */
+  function togglePubs() {
+    const hidden = document.querySelectorAll('.pub-hidden');
+    const btn = document.getElementById('pubToggle');
+    const isHidden = hidden[0].style.display === 'none' || getComputedStyle(hidden[0]).display === 'none';
+    hidden.forEach(el => el.style.display = isHidden ? 'block' : 'none');
+    btn.textContent = isHidden ? 'Show fewer ↑' : 'Show all 18 publications ↓';
+  }
+
+  /* ── INIT ── */
+  renderProducts();
+  /* hide scroll arrows when a row has nothing to scroll */
+  function syncArrows() {
+    document.querySelectorAll('.review-wrap, .pub-wrap, .pay-wrap').forEach(w => {
+      const g = w.querySelector('.review-grid, .pub-grid, .pay-row');
+      w.querySelectorAll('.scroll-btn').forEach(b => b.style.visibility = g.scrollWidth > g.clientWidth + 4 ? '' : 'hidden');
+    });
+  }
+  window.addEventListener('resize', syncArrows);
+  syncArrows();
+</script>
+</body>
+</html>
